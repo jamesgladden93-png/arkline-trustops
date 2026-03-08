@@ -23,27 +23,29 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#0f1419] text-white">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+      <nav className="sticky top-0 z-50 bg-[#0f1419]/95 backdrop-blur-sm border-b border-gray-800">
         <div className="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 md:w-8 md:h-8 bg-gradient-to-br from-[#1e3a5f] to-[#0ea5e9] rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xs md:text-sm">AT</span>
-            </div>
-            <span className="text-base md:text-lg font-bold text-[#1e3a5f]">Arkline TrustOps</span>
+          <div className="flex items-center gap-3">
+            <img
+              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663392940801/94i2FstW6T6PpjyBnpndBj/73804A0A-C4C5-4B13-86EE-4818480391D6_b44d89c7.png"
+              alt="Arkline AI Logo"
+              className="h-8 md:h-10 w-auto"
+            />
+            <span className="text-base md:text-lg font-bold text-white">TrustOps</span>
           </div>
           <div className="hidden md:flex items-center gap-8">
-            <a href="#problem" className="text-sm text-gray-600 hover:text-[#1e3a5f] transition-colors">
+            <a href="#problem" className="text-sm text-gray-300 hover:text-[#0ea5e9] transition-colors">
               Problem
             </a>
-            <a href="#solution" className="text-sm text-gray-600 hover:text-[#1e3a5f] transition-colors">
+            <a href="#solution" className="text-sm text-gray-300 hover:text-[#0ea5e9] transition-colors">
               Solution
             </a>
-            <a href="#how-it-works" className="text-sm text-gray-600 hover:text-[#1e3a5f] transition-colors">
+            <a href="#how-it-works" className="text-sm text-gray-300 hover:text-[#0ea5e9] transition-colors">
               How It Works
             </a>
-            <a href="#cta" className="text-sm text-gray-600 hover:text-[#1e3a5f] transition-colors">
+            <a href="#cta" className="text-sm text-gray-300 hover:text-[#0ea5e9] transition-colors">
               Pilot Offer
             </a>
           </div>
@@ -51,8 +53,8 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-16 pb-24 md:pt-20 md:pb-32">
-        <div className="absolute inset-0 opacity-30 md:opacity-40 hidden md:block">
+      <section className="relative overflow-hidden pt-16 pb-24 md:pt-20 md:pb-32 bg-gradient-to-br from-[#0f1419] via-[#1a1f2e] to-[#0f1419]">
+        <div className="absolute inset-0 opacity-20 md:opacity-30 hidden md:block">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663392940801/94i2FstW6T6PpjyBnpndBj/arkline-hero-geometric-1-HEAsShxkuPQHawXGLMTD44.webp"
             alt="Hero background"
@@ -61,11 +63,11 @@ export default function Home() {
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#1e3a5f] mb-4 md:mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight">
               Accelerate Enterprise Deals.
               <span className="text-[#0ea5e9]"> Automate Security Questionnaires.</span>
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-700 mb-6 md:mb-8 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-6 md:mb-8 leading-relaxed">
               Arkline TrustOps empowers B2B SaaS companies to close enterprise deals faster by transforming lengthy security questionnaires into a streamlined, AI-assisted process.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -79,7 +81,7 @@ export default function Home() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-[#1e3a5f] text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white rounded-lg font-semibold transition-smooth text-sm sm:text-base"
+                className="border-[#0ea5e9] text-[#0ea5e9] hover:bg-[#0ea5e9] hover:text-[#0f1419] rounded-lg font-semibold transition-smooth text-sm sm:text-base"
               >
                 Request a Demo
               </Button>
@@ -89,13 +91,13 @@ export default function Home() {
       </section>
 
       {/* Problem Section */}
-      <section id="problem" className="py-12 md:py-20 bg-gradient-to-b from-white to-gray-50">
+      <section id="problem" className="py-12 md:py-20 bg-gradient-to-b from-[#0f1419] to-[#1a1f2e]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mb-10 md:mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e3a5f] mb-4 md:mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6">
               The Security Questionnaire Bottleneck
             </h2>
-            <p className="text-base sm:text-lg md:text-lg text-gray-700 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-lg text-gray-300 leading-relaxed">
               Enterprise deals are critical for growth, but they often hit a wall: the security questionnaire. These exhaustive assessments, sometimes hundreds of questions long, can delay sales cycles by weeks or even months. Your engineering and security teams, already stretched thin, are pulled away from core product development to manually fill out spreadsheets, leading to inconsistent responses and frustrating delays. This isn't just an administrative burden; it's a direct threat to your revenue velocity and market competitiveness.
             </p>
           </div>
@@ -118,10 +120,10 @@ export default function Home() {
                 description: "Responses vary across teams, creating compliance risks and damaging buyer confidence.",
               },
             ].map((item, idx) => (
-              <div key={idx} className="bg-white p-6 md:p-8 rounded-lg border border-gray-100 hover:shadow-lg transition-smooth">
+              <div key={idx} className="bg-[#1a1f2e] p-6 md:p-8 rounded-lg border border-gray-700 hover:border-[#0ea5e9] hover:shadow-lg transition-smooth">
                 <div className="mb-4">{item.icon}</div>
-                <h3 className="text-lg md:text-xl font-bold text-[#1e3a5f] mb-3">{item.title}</h3>
-                <p className="text-sm md:text-base text-gray-600">{item.description}</p>
+                <h3 className="text-lg md:text-xl font-bold text-white mb-3">{item.title}</h3>
+                <p className="text-sm md:text-base text-gray-400">{item.description}</p>
               </div>
             ))}
           </div>
@@ -129,17 +131,17 @@ export default function Home() {
       </section>
 
       {/* Solution Section */}
-      <section id="solution" className="py-12 md:py-20 bg-white">
+      <section id="solution" className="py-12 md:py-20 bg-[#0f1419]">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="order-2 md:order-1">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e3a5f] mb-4 md:mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6">
                 Arkline TrustOps: AI-Powered Speed, Human-Verified Accuracy
               </h2>
-              <p className="text-base sm:text-lg md:text-lg text-gray-700 mb-6 md:mb-8 leading-relaxed">
+              <p className="text-base sm:text-lg md:text-lg text-gray-300 mb-6 md:mb-8 leading-relaxed">
                 Arkline TrustOps redefines how B2B SaaS companies handle vendor security questionnaires. Our AI-assisted document synthesis intelligently drafts responses by leveraging your existing security documentation—from SOC2 reports to security policies. This isn't generic AI; it's a smart system that understands your unique security posture.
               </p>
-              <p className="text-base sm:text-lg md:text-lg text-gray-700 mb-6 md:mb-8 leading-relaxed">
+              <p className="text-base sm:text-lg md:text-lg text-gray-300 mb-6 md:mb-8 leading-relaxed">
                 Every AI-generated response undergoes a meticulous review process by security experts, ensuring accuracy, compliance, and a professional tone that builds trust with your enterprise clients.
               </p>
               <div className="flex flex-col gap-3 md:gap-4">
@@ -150,7 +152,7 @@ export default function Home() {
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-[#0ea5e9] flex-shrink-0 mt-0.5" />
-                    <span className="text-sm md:text-base text-gray-700">{item}</span>
+                    <span className="text-sm md:text-base text-gray-300">{item}</span>
                   </div>
                 ))}
               </div>
@@ -167,9 +169,9 @@ export default function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-12 md:py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section id="how-it-works" className="py-12 md:py-20 bg-gradient-to-b from-[#1a1f2e] to-[#0f1419]">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e3a5f] mb-10 md:mb-16 text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-10 md:mb-16 text-center">
             Three Simple Steps to Accelerated Security Reviews
           </h2>
 
@@ -195,12 +197,12 @@ export default function Home() {
               },
             ].map((step, idx) => (
               <div key={idx} className="relative">
-                <div className="bg-white p-6 md:p-8 rounded-lg border border-gray-100 h-full">
+                <div className="bg-[#1a1f2e] p-6 md:p-8 rounded-lg border border-gray-700 h-full">
                   <div className="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#0ea5e9] bg-opacity-10 mb-4">
                     <span className="text-xl md:text-2xl font-bold text-[#0ea5e9]">{step.number}</span>
                   </div>
-                  <h3 className="text-lg md:text-xl font-bold text-[#1e3a5f] mb-3 md:mb-4">{step.title}</h3>
-                  <p className="text-sm md:text-base text-gray-600">{step.description}</p>
+                  <h3 className="text-lg md:text-xl font-bold text-white mb-3 md:mb-4">{step.title}</h3>
+                  <p className="text-sm md:text-base text-gray-400">{step.description}</p>
                 </div>
                 {idx < 2 && (
                   <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
@@ -214,9 +216,9 @@ export default function Home() {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-12 md:py-20 bg-white">
+      <section className="py-12 md:py-20 bg-[#0f1419]">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e3a5f] mb-10 md:mb-16 text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-10 md:mb-16 text-center">
             Unlock Faster Sales, Empower Your Teams
           </h2>
 
@@ -246,8 +248,8 @@ export default function Home() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-lg md:text-xl font-bold text-[#1e3a5f] mb-2">{benefit.title}</h3>
-                  <p className="text-sm md:text-base text-gray-600">{benefit.description}</p>
+                  <h3 className="text-lg md:text-xl font-bold text-white mb-2">{benefit.title}</h3>
+                  <p className="text-sm md:text-base text-gray-400">{benefit.description}</p>
                 </div>
               </div>
             ))}
@@ -256,13 +258,13 @@ export default function Home() {
       </section>
 
       {/* Ideal Customer Section */}
-      <section className="py-12 md:py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-12 md:py-20 bg-gradient-to-b from-[#1a1f2e] to-[#0f1419]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e3a5f] mb-6 md:mb-8">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 md:mb-8">
               Built for Ambitious B2B SaaS
             </h2>
-            <p className="text-base sm:text-lg md:text-lg text-gray-700 mb-8 md:mb-12 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-lg text-gray-300 mb-8 md:mb-12 leading-relaxed">
               Arkline TrustOps is specifically designed for B2B SaaS companies with 20-200 employees, actively selling to enterprise customers. If your business is SOC2 compliant and frequently encounters lengthy security questionnaires that impede your sales process, TrustOps is your strategic advantage.
             </p>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
@@ -271,9 +273,9 @@ export default function Home() {
                 { label: "Customer Type", value: "Enterprise buyers" },
                 { label: "Compliance", value: "SOC2 ready" },
               ].map((item, idx) => (
-                <div key={idx} className="bg-white p-4 md:p-6 rounded-lg border border-gray-100">
-                  <p className="text-xs md:text-sm text-gray-600 mb-2">{item.label}</p>
-                  <p className="text-base md:text-lg font-bold text-[#1e3a5f]">{item.value}</p>
+                <div key={idx} className="bg-[#1a1f2e] p-4 md:p-6 rounded-lg border border-gray-700">
+                  <p className="text-xs md:text-sm text-gray-400 mb-2">{item.label}</p>
+                  <p className="text-base md:text-lg font-bold text-[#0ea5e9]">{item.value}</p>
                 </div>
               ))}
             </div>
@@ -282,13 +284,13 @@ export default function Home() {
       </section>
 
       {/* Pilot Offer Section */}
-      <section className="py-12 md:py-20 bg-white">
+      <section className="py-12 md:py-20 bg-[#0f1419]">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e3a5f] mb-4 md:mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6">
               Special Pilot Program: $299 Per Questionnaire
             </h2>
-            <p className="text-base sm:text-lg md:text-lg text-gray-700 mb-8 md:mb-12 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-lg text-gray-300 mb-8 md:mb-12 leading-relaxed">
               For a limited time, experience the power of Arkline TrustOps with our exclusive pilot offer. Get your next vendor security questionnaire completed for just $299. This is an unparalleled opportunity to accelerate a critical deal, understand our platform's efficiency firsthand, and see the immediate impact on your sales velocity.
             </p>
             <div className="bg-gradient-to-br from-[#1e3a5f] to-[#0ea5e9] rounded-lg p-8 md:p-12 text-white">
@@ -307,19 +309,19 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section id="cta" className="py-12 md:py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section id="cta" className="py-12 md:py-20 bg-gradient-to-b from-[#1a1f2e] to-[#0f1419]">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e3a5f] mb-6 md:mb-8 text-center">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 md:mb-8 text-center">
               Ready to Close Deals Faster?
             </h2>
-            <p className="text-base sm:text-lg md:text-lg text-gray-700 mb-8 md:mb-12 text-center leading-relaxed">
+            <p className="text-base sm:text-lg md:text-lg text-gray-300 mb-8 md:mb-12 text-center leading-relaxed">
               Don't let security questionnaires be the bottleneck in your enterprise sales pipeline. Submit your next questionnaire to Arkline TrustOps and experience the future of secure, accelerated deal-making.
             </p>
 
-            <form id="cta-form" onSubmit={handleSubmit} className="bg-white p-6 md:p-8 rounded-lg border border-gray-100 shadow-lg">
+            <form id="cta-form" onSubmit={handleSubmit} className="bg-[#1a1f2e] p-6 md:p-8 rounded-lg border border-gray-700 shadow-lg">
               <div className="mb-6">
-                <label htmlFor="email" className="block text-sm font-semibold text-[#1e3a5f] mb-2">
+                <label htmlFor="email" className="block text-sm font-semibold text-white mb-2">
                   Email Address
                 </label>
                 <input
@@ -328,7 +330,7 @@ export default function Home() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@company.com"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent text-base"
+                  className="w-full px-4 py-3 border border-gray-700 bg-[#0f1419] text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent text-base placeholder-gray-500"
                   required
                 />
               </div>
@@ -339,7 +341,7 @@ export default function Home() {
               >
                 {submitted ? "✓ Submitted! We'll be in touch." : "Start Your Pilot"}
               </Button>
-              <p className="text-xs text-gray-500 mt-4 text-center">
+              <p className="text-xs text-gray-400 mt-4 text-center">
                 We respect your privacy. Unsubscribe at any time.
               </p>
             </form>
@@ -348,23 +350,25 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#1e3a5f] text-white py-8 md:py-12">
+      <footer className="bg-[#0a0d12] text-white py-8 md:py-12 border-t border-gray-800">
         <div className="container mx-auto px-4">
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-[#0ea5e9] rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">AT</span>
-                </div>
-                <span className="font-bold text-sm md:text-base">Arkline TrustOps</span>
+              <div className="flex items-center gap-3 mb-4">
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663392940801/94i2FstW6T6PpjyBnpndBj/73804A0A-C4C5-4B13-86EE-4818480391D6_b44d89c7.png"
+                  alt="Arkline AI Logo"
+                  className="h-6 w-auto"
+                />
+                <span className="font-bold text-sm md:text-base">TrustOps</span>
               </div>
-              <p className="text-xs md:text-sm text-gray-300">
+              <p className="text-xs md:text-sm text-gray-400">
                 Accelerating enterprise deals through AI-powered security questionnaires.
               </p>
             </div>
             <div>
               <h4 className="font-semibold mb-3 md:mb-4 text-sm md:text-base">Product</h4>
-              <ul className="space-y-2 text-xs md:text-sm text-gray-300">
+              <ul className="space-y-2 text-xs md:text-sm text-gray-400">
                 <li><a href="#" className="hover:text-white transition-colors">Features</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Pricing</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Security</a></li>
@@ -372,7 +376,7 @@ export default function Home() {
             </div>
             <div>
               <h4 className="font-semibold mb-3 md:mb-4 text-sm md:text-base">Company</h4>
-              <ul className="space-y-2 text-xs md:text-sm text-gray-300">
+              <ul className="space-y-2 text-xs md:text-sm text-gray-400">
                 <li><a href="#" className="hover:text-white transition-colors">About</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
@@ -380,15 +384,15 @@ export default function Home() {
             </div>
             <div>
               <h4 className="font-semibold mb-3 md:mb-4 text-sm md:text-base">Legal</h4>
-              <ul className="space-y-2 text-xs md:text-sm text-gray-300">
+              <ul className="space-y-2 text-xs md:text-sm text-gray-400">
                 <li><a href="#" className="hover:text-white transition-colors">Privacy</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Terms</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Compliance</a></li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-700 pt-6 md:pt-8">
-            <p className="text-xs md:text-sm text-gray-300 text-center">
+          <div className="border-t border-gray-800 pt-6 md:pt-8">
+            <p className="text-xs md:text-sm text-gray-400 text-center">
               © 2026 Arkline AI. All rights reserved.
             </p>
           </div>
