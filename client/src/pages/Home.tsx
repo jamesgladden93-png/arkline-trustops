@@ -29,11 +29,10 @@ export default function Home() {
         <div className="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663392940801/94i2FstW6T6PpjyBnpndBj/73804A0A-C4C5-4B13-86EE-4818480391D6_b44d89c7.png"
-              alt="Arkline AI Logo"
+              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663392940801/94i2FstW6T6PpjyBnpndBj/53974602-75B7-4045-B66A-0FBD4703743E_08e5a5be.png"
+              alt="Arkline Logo"
               className="h-8 md:h-10 w-auto"
             />
-            <span className="text-base md:text-lg font-bold text-white">TrustOps</span>
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#problem" className="text-sm text-gray-300 hover:text-[#0ea5e9] transition-colors">
@@ -356,11 +355,10 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663392940801/94i2FstW6T6PpjyBnpndBj/73804A0A-C4C5-4B13-86EE-4818480391D6_b44d89c7.png"
-                  alt="Arkline AI Logo"
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663392940801/94i2FstW6T6PpjyBnpndBj/53974602-75B7-4045-B66A-0FBD4703743E_08e5a5be.png"
+                  alt="Arkline Logo"
                   className="h-6 w-auto"
                 />
-                <span className="font-bold text-sm md:text-base">TrustOps</span>
               </div>
               <p className="text-xs md:text-sm text-gray-400">
                 Accelerating enterprise deals through AI-powered security questionnaires.
