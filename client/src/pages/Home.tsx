@@ -1,6 +1,9 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Zap, Users, BarChart3, Lock } from "lucide-react";
 import { useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 /**
  * Arkline TrustOps Landing Page
@@ -10,15 +13,27 @@ import { useState } from "react";
  */
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const submitEmailMutation = trpc.contact.submitEmail.useMutation();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
+    if (!email) return;
+    
+    try {
+      await submitEmailMutation.mutateAsync({ email });
       setSubmitted(true);
       setEmail("");
+      toast.success("Thanks! We'll be in touch soon.");
       setTimeout(() => setSubmitted(false), 3000);
+    } catch (error) {
+      toast.error("Failed to submit. Please try again.");
+      console.error(error);
     }
   };
 
