@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Zap, Users, BarChart3, Lock } from "lucide-re
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import { useLocation } from "wouter";
 
 /**
  * Arkline TrustOps Landing Page
@@ -16,6 +17,7 @@ export default function Home() {
   // The userAuth hooks provides authentication state
   // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
   let { user, loading, error, isAuthenticated, logout } = useAuth();
+  const [, navigate] = useLocation();
 
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -62,6 +64,25 @@ export default function Home() {
             <a href="#cta" className="text-sm text-gray-300 hover:text-[#0ea5e9] transition-colors">
               Pilot Offer
             </a>
+            {isAuthenticated ? (
+              <>
+                <Button size="sm" className="bg-[#0ea5e9] hover:bg-[#0284c7] text-white" onClick={() => navigate("/dashboard")}>
+                  Dashboard
+                </Button>
+                <Button size="sm" variant="outline" className="border-gray-600 text-gray-300" onClick={() => logout()}>
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button size="sm" className="bg-[#0ea5e9] hover:bg-[#0284c7] text-white" onClick={() => navigate("/login")}>
+                  Login
+                </Button>
+                <Button size="sm" variant="outline" className="border-[#0ea5e9] text-[#0ea5e9]" onClick={() => navigate("/signup")}>
+                  Sign Up
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </nav>
@@ -88,16 +109,17 @@ export default function Home() {
               <Button
                 size="lg"
                 className="bg-[#0ea5e9] hover:bg-[#0284c7] text-white rounded-lg font-semibold transition-smooth text-sm sm:text-base"
-                onClick={() => document.getElementById("cta-form")?.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => isAuthenticated ? navigate("/dashboard") : navigate("/signup")}
               >
-                Get Started with TrustOps <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5" />
+                {isAuthenticated ? "Go to Dashboard" : "Get Started with TrustOps"} <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 className="border-[#0ea5e9] text-[#0ea5e9] hover:bg-[#0ea5e9] hover:text-[#0f1419] rounded-lg font-semibold transition-smooth text-sm sm:text-base"
+                onClick={() => navigate("/login")}
               >
-                Request a Demo
+                Login
               </Button>
             </div>
           </div>
