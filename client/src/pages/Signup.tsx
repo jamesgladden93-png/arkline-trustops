@@ -8,6 +8,7 @@ import { trpc } from "@/lib/trpc";
 export default function Signup() {
   const [, navigate] = useLocation();
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -18,7 +19,7 @@ export default function Signup() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email || !password || !confirmPassword || !companyName) {
+    if (!email || !name || !password || !confirmPassword) {
       toast.error("Please fill in all fields");
       return;
     }
@@ -37,6 +38,7 @@ export default function Signup() {
     try {
       await signupMutation.mutateAsync({
         email,
+        name,
         password,
         companyName,
       });
@@ -59,6 +61,20 @@ export default function Signup() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-slate-300 mb-2">
+                Full Name
+              </label>
+              <Input
+                type="text"
+                placeholder="John Doe"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="bg-slate-700 border-slate-600 text-white placeholder-slate-500"
+                disabled={loading}
+              />
+            </div>
+
             <div>
               <label className="block text-sm font-medium text-slate-300 mb-2">
                 Company Name

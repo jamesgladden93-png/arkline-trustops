@@ -6,7 +6,7 @@ import { z } from "zod";
 import { notifyOwner } from "./_core/notification";
 import { createQuestionnaire, getUserQuestionnaires, getQuestionnaireById, updateQuestionnaireStatus, createFile, getQuestionnaireFiles, createProcessingJob, getProcessingJob, updateProcessingJob } from "./db";
 import { storagePut, storageGet } from "./storage";
-import { createUserWithPassword, authenticateUser, hashPassword, verifyPassword, getUserByEmail } from "./auth";
+import { registerUser, authenticateUser, createSessionToken, registerOrAuthenticateGoogle, registerOrAuthenticateMicrosoft } from "./auth";
 
 export const appRouter = router({
   system: systemRouter,
@@ -18,11 +18,19 @@ export const appRouter = router({
       .input(z.object({
         email: z.string().email(),
         password: z.string().min(8),
-        companyName: z.string().min(1),
+        name: z.string().min(1),
+        companyName: z.string().optional(),
       }))
-      .mutation(async ({ input }) => {
+      .mutation(async ({ input, ctx }) => {
         try {
-          const user = await createUserWithPassword(input.email, input.password, input.companyName);
+          const user = await registerUser(input.email, input.password, input.name, input.companyName);
+          
+          // Create session token
+          const token = await createSessionToken(user.id);
+          const cookieOptions = getSessionCookieOptions(ctx.req);
+          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None`;
+          ctx.res.setHeader("Set-Cookie", cookieString);
+          
           return { success: true, user };
         } catch (error: any) {
           throw new Error(error.message || "Failed to create account");
@@ -36,17 +44,59 @@ export const appRouter = router({
       }))
       .mutation(async ({ input, ctx }) => {
         try {
-          const user = await getUserByEmail(input.email);
-          if (!user) throw new Error("Invalid email or password");
+          const user = await authenticateUser(input.email, input.password);
           
-          // TODO: Implement password verification with stored hash
-          // For now, authenticate the user
-          const authenticated = await authenticateUser(input.email, input.password);
-          if (!authenticated) throw new Error("Invalid email or password");
+          // Create session token
+          const token = await createSessionToken(user.id);
+          const cookieOptions = getSessionCookieOptions(ctx.req);
+          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None`;
+          ctx.res.setHeader("Set-Cookie", cookieString);
           
-          return { success: true, user: authenticated };
+          return { success: true, user };
         } catch (error: any) {
           throw new Error(error.message || "Failed to login");
+        }
+      }),
+    
+    googleAuth: publicProcedure
+      .input(z.object({
+        googleId: z.string(),
+        email: z.string().email(),
+        name: z.string(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        try {
+          const user = await registerOrAuthenticateGoogle(input.googleId, input.email, input.name);
+          
+          // Create session token
+          const token = await createSessionToken(user.id);
+          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None`;
+          ctx.res.setHeader("Set-Cookie", cookieString);
+          
+          return { success: true, user };
+        } catch (error: any) {
+          throw new Error(error.message || "Failed to authenticate with Google");
+        }
+      }),
+    
+    microsoftAuth: publicProcedure
+      .input(z.object({
+        microsoftId: z.string(),
+        email: z.string().email(),
+        name: z.string(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        try {
+          const user = await registerOrAuthenticateMicrosoft(input.microsoftId, input.email, input.name);
+          
+          // Create session token
+          const token = await createSessionToken(user.id);
+          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None`;
+          ctx.res.setHeader("Set-Cookie", cookieString);
+          
+          return { success: true, user };
+        } catch (error: any) {
+          throw new Error(error.message || "Failed to authenticate with Microsoft");
         }
       }),
     
@@ -173,7 +223,7 @@ export const appRouter = router({
         // Create processing job
         const job = await createProcessingJob(input.questionnaireId);
         
-        // Update questionnaire status
+        // Update questionnaire status to processing
         await updateQuestionnaireStatus(input.questionnaireId, "processing");
         
         return job;
@@ -186,8 +236,13 @@ export const appRouter = router({
         const questionnaire = await getQuestionnaireById(input.questionnaireId, ctx.user!.id);
         if (!questionnaire) throw new Error("Questionnaire not found");
         
+        // Get processing job
         const job = await getProcessingJob(input.questionnaireId);
-        return { questionnaire, job };
+        
+        return {
+          questionnaire,
+          job,
+        };
       }),
     
     download: protectedProcedure
@@ -203,73 +258,10 @@ export const appRouter = router({
         
         if (!completedFile) throw new Error("Completed questionnaire not found");
         
-        // Get presigned download URL
+        // Get presigned URL
         const { url } = await storageGet(completedFile.fileKey);
         
         return { url, fileName: completedFile.fileName };
-      }),
-  }),
-
-  webhooks: router({
-    processingStatus: publicProcedure
-      .input(z.object({
-        questionnaireId: z.number(),
-        status: z.enum(["pending", "processing", "completed", "failed"]),
-        progress: z.number().min(0).max(100).optional(),
-        errorMessage: z.string().optional(),
-        completedFileUrl: z.string().optional(),
-        completedFileName: z.string().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        try {
-          // Get the processing job
-          const job = await getProcessingJob(input.questionnaireId);
-          if (!job) throw new Error("Processing job not found");
-          
-          // Update processing job status
-          await updateProcessingJob(
-            job.id,
-            input.status,
-            input.progress || 0,
-            input.errorMessage
-          );
-          
-          // Update questionnaire status
-          await updateQuestionnaireStatus(input.questionnaireId, input.status, input.progress || 0);
-          
-          // If completed, create a file record for the completed questionnaire
-          if (input.status === "completed" && input.completedFileUrl && input.completedFileName) {
-            await createFile(
-              input.questionnaireId,
-              "completed_questionnaire",
-              input.completedFileName,
-              `completed/${input.questionnaireId}/${input.completedFileName}`,
-              input.completedFileUrl,
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            );
-          }
-          
-          // Send notification to owner on completion
-          if (input.status === "completed") {
-            await notifyOwner({
-              title: "Questionnaire Processing Complete",
-              content: `Questionnaire #${input.questionnaireId} has been successfully processed and is ready for download.`,
-            });
-          }
-          
-          // Send notification on failure
-          if (input.status === "failed") {
-            await notifyOwner({
-              title: "Questionnaire Processing Failed",
-              content: `Questionnaire #${input.questionnaireId} failed to process.\n\nError: ${input.errorMessage || "Unknown error"}`,
-            });
-          }
-          
-          return { success: true };
-        } catch (error: any) {
-          console.error("[Webhook] Error processing status update:", error);
-          throw new Error(error.message || "Failed to process webhook");
-        }
       }),
   }),
 });

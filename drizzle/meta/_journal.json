@@ -15,6 +15,13 @@
       "when": 1773414556243,
       "tag": "0001_simple_dark_phoenix",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1773678844574,
+      "tag": "0002_dapper_electro",
+      "breakpoints": true
     }
   ]
 }

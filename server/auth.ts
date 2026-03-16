@@ -1,27 +1,57 @@
-import bcrypt from "bcrypt";
+import bcryptjs from "bcryptjs";
+import { eq } from "drizzle-orm";
 import { getDb } from "./db";
 import { users } from "../drizzle/schema";
-import { eq } from "drizzle-orm";
+import { SignJWT } from "jose";
+import { ENV } from "./_core/env";
 
 const SALT_ROUNDS = 10;
 
+/**
+ * Hash a password using bcryptjs
+ */
 export async function hashPassword(password: string): Promise<string> {
-  return bcrypt.hash(password, SALT_ROUNDS);
+  return bcryptjs.hash(password, SALT_ROUNDS);
 }
 
+/**
+ * Verify a password against a hash
+ */
 export async function verifyPassword(password: string, hash: string): Promise<boolean> {
-  return bcrypt.compare(password, hash);
+  return bcryptjs.compare(password, hash);
 }
 
-export async function createUserWithPassword(
+/**
+ * Create a session JWT token
+ */
+export async function createSessionToken(userId: number): Promise<string> {
+  const secret = new TextEncoder().encode(ENV.cookieSecret);
+  
+  const token = await new SignJWT({
+    userId,
+    type: "session",
+  })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("30d")
+    .sign(secret);
+
+  return token;
+}
+
+/**
+ * Register a new user with email and password
+ */
+export async function registerUser(
   email: string,
   password: string,
-  companyName: string
+  name: string,
+  companyName?: string
 ): Promise<{ id: number; email: string; name: string }> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  // Check if user already exists
+  // Check if email already exists
   const existing = await db
     .select()
     .from(users)
@@ -33,70 +63,223 @@ export async function createUserWithPassword(
   }
 
   // Hash password
-  const hashedPassword = await hashPassword(password);
+  const passwordHash = await hashPassword(password);
 
-  // Create user with a temporary openId (we'll use email as identifier for password auth)
-  const tempOpenId = `email:${email}`;
-  
-  await db.insert(users).values({
-    openId: tempOpenId,
+  // Create user
+  const result = await db.insert(users).values({
     email,
-    name: companyName,
-    loginMethod: "email_password",
-    role: "user",
+    passwordHash,
+    name,
+    companyName,
+    loginMethod: "email",
+    lastSignedIn: new Date(),
   });
 
-  // Fetch the created user
-  const created = await getUserByEmail(email);
-  if (!created) throw new Error("Failed to create user");
+  const userId = (result as any).insertId;
 
   return {
-    id: created.id,
-    email: created.email || email,
-    name: created.name || companyName,
+    id: userId,
+    email,
+    name,
   };
 }
 
+/**
+ * Authenticate user with email and password
+ */
 export async function authenticateUser(
   email: string,
   password: string
-): Promise<{ id: number; email: string; name: string | null } | null> {
+): Promise<{ id: number; email: string; name: string }> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
   // Find user by email
-  const result = await db
+  const userList = await db
     .select()
     .from(users)
     .where(eq(users.email, email))
     .limit(1);
 
-  if (result.length === 0) {
-    return null;
+  if (userList.length === 0) {
+    throw new Error("Invalid email or password");
   }
 
-  const user = result[0];
+  const user = userList[0];
 
-  // For now, we'll store the password hash in the openId field as a temporary solution
-  // In production, you'd want a separate passwords table
-  // This is a placeholder - you'll need to implement proper password storage
+  // Verify password
+  if (!user.passwordHash) {
+    throw new Error("Invalid email or password");
+  }
+
+  const isValid = await verifyPassword(password, user.passwordHash);
+  if (!isValid) {
+    throw new Error("Invalid email or password");
+  }
+
+  // Update last signed in
+  await db
+    .update(users)
+    .set({ lastSignedIn: new Date() })
+    .where(eq(users.id, user.id));
 
   return {
     id: user.id,
-    email: user.email || "",
-    name: user.name,
+    email: user.email!,
+    name: user.name || "",
   };
 }
 
-export async function getUserByEmail(email: string) {
+/**
+ * Register or authenticate user via Google OAuth
+ */
+export async function registerOrAuthenticateGoogle(
+  googleId: string,
+  email: string,
+  name: string
+): Promise<{ id: number; email: string; name: string }> {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) throw new Error("Database not available");
 
-  const result = await db
+  // Check if user exists by Google ID
+  let userList = await db
+    .select()
+    .from(users)
+    .where(eq(users.googleId, googleId))
+    .limit(1);
+
+  if (userList.length > 0) {
+    const user = userList[0];
+    // Update last signed in
+    await db
+      .update(users)
+      .set({ lastSignedIn: new Date() })
+      .where(eq(users.id, user.id));
+
+    return {
+      id: user.id,
+      email: user.email || email,
+      name: user.name || name,
+    };
+  }
+
+  // Check if email exists
+  userList = await db
     .select()
     .from(users)
     .where(eq(users.email, email))
     .limit(1);
 
-  return result.length > 0 ? result[0] : null;
+  if (userList.length > 0) {
+    const user = userList[0];
+    // Link Google ID to existing user
+    await db
+      .update(users)
+      .set({
+        googleId,
+        loginMethod: "google",
+        lastSignedIn: new Date(),
+      })
+      .where(eq(users.id, user.id));
+
+    return {
+      id: user.id,
+      email: user.email!,
+      name: user.name || name,
+    };
+  }
+
+  // Create new user
+  const result = await db.insert(users).values({
+    googleId,
+    email,
+    name,
+    loginMethod: "google",
+    lastSignedIn: new Date(),
+  });
+
+  const userId = (result as any).insertId;
+
+  return {
+    id: userId,
+    email,
+    name,
+  };
+}
+
+/**
+ * Register or authenticate user via Microsoft OAuth
+ */
+export async function registerOrAuthenticateMicrosoft(
+  microsoftId: string,
+  email: string,
+  name: string
+): Promise<{ id: number; email: string; name: string }> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Check if user exists by Microsoft ID
+  let userList = await db
+    .select()
+    .from(users)
+    .where(eq(users.microsoftId, microsoftId))
+    .limit(1);
+
+  if (userList.length > 0) {
+    const user = userList[0];
+    // Update last signed in
+    await db
+      .update(users)
+      .set({ lastSignedIn: new Date() })
+      .where(eq(users.id, user.id));
+
+    return {
+      id: user.id,
+      email: user.email || email,
+      name: user.name || name,
+    };
+  }
+
+  // Check if email exists
+  userList = await db
+    .select()
+    .from(users)
+    .where(eq(users.email, email))
+    .limit(1);
+
+  if (userList.length > 0) {
+    const user = userList[0];
+    // Link Microsoft ID to existing user
+    await db
+      .update(users)
+      .set({
+        microsoftId,
+        loginMethod: "microsoft",
+        lastSignedIn: new Date(),
+      })
+      .where(eq(users.id, user.id));
+
+    return {
+      id: user.id,
+      email: user.email!,
+      name: user.name || name,
+    };
+  }
+
+  // Create new user
+  const result = await db.insert(users).values({
+    microsoftId,
+    email,
+    name,
+    loginMethod: "microsoft",
+    lastSignedIn: new Date(),
+  });
+
+  const userId = (result as any).insertId;
+
+  return {
+    id: userId,
+    email,
+    name,
+  };
 }
