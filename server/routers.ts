@@ -28,7 +28,7 @@ export const appRouter = router({
           // Create session token
           const token = await createSessionToken(user.id);
           const cookieOptions = getSessionCookieOptions(ctx.req);
-          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None`;
+          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=2592000`;
           ctx.res.setHeader("Set-Cookie", cookieString);
           
           return { success: true, user };
@@ -49,7 +49,7 @@ export const appRouter = router({
           // Create session token
           const token = await createSessionToken(user.id);
           const cookieOptions = getSessionCookieOptions(ctx.req);
-          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None`;
+          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=2592000`;
           ctx.res.setHeader("Set-Cookie", cookieString);
           
           return { success: true, user };
@@ -70,7 +70,7 @@ export const appRouter = router({
           
           // Create session token
           const token = await createSessionToken(user.id);
-          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None`;
+          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=2592000`;
           ctx.res.setHeader("Set-Cookie", cookieString);
           
           return { success: true, user };
@@ -91,7 +91,7 @@ export const appRouter = router({
           
           // Create session token
           const token = await createSessionToken(user.id);
-          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None`;
+          const cookieString = `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=2592000`;
           ctx.res.setHeader("Set-Cookie", cookieString);
           
           return { success: true, user };
